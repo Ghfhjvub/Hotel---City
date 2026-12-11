@@ -482,6 +482,27 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
       .room-stats .like-btn .like-n{font-variant-numeric:tabular-nums}
     </style>
 
+
+<style id="hotel-language-and-floating-controls">
+.header-theme-toggle{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(229,213,181,.14);border:1px solid rgba(229,213,181,.35);font-size:18px;transition:.2s}
+.header-theme-toggle:hover{background:#d8b96e;transform:translateY(-1px)}
+.visitor-counter{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px auto 0;padding:12px 20px;border:1px solid rgba(229,213,181,.42);border-radius:18px;background:rgba(8,31,26,.62);box-shadow:0 10px 30px rgba(0,0,0,.18);color:#f4e8c9;backdrop-filter:blur(10px)}
+.visitor-counter-icon{font-size:22px}.visitor-counter-label{font-weight:700}.visitor-counter strong{font-size:24px;color:#f3d58b;min-width:32px}.visitor-counter small{opacity:.82;font-size:12px}
+.back-to-top,.floating-whatsapp{position:fixed;z-index:9998;width:54px;height:54px;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;cursor:pointer}
+.back-to-top{right:22px;bottom:22px;background:linear-gradient(135deg,#f0d994,#b58a3b);color:#15372d;font-size:30px;font-weight:900;opacity:0;pointer-events:none;transform:translateY(12px)}
+.back-to-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.floating-whatsapp{left:22px;bottom:22px;background:#20c766;color:#fff}
+.floating-whatsapp svg{width:31px;height:31px}
+@media(max-width:600px){.back-to-top,.floating-whatsapp{width:49px;height:49px;bottom:16px}.back-to-top{right:14px}.floating-whatsapp{left:14px}}
+body.lang-en{direction:ltr;font-family:Arial,Helvetica,sans-serif}
+body.lang-en .text-right{text-align:left!important}
+body.lang-en .text-center{text-align:center!important}
+body.lang-en .room-stats{direction:ltr}
+body.lang-en input,body.lang-en textarea,body.lang-en select{direction:ltr;text-align:left}
+body.lang-en .footer-top-grid,body.lang-en .footer-bottom{direction:ltr}
+body.lang-en .language-toggle{direction:ltr}
+</style>
+
 </head>
 <body class="lx bg-slate-50 text-slate-800">
 
@@ -499,7 +520,8 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
                 <a href="#reviews" class="hover:text-amber-400 transition">آراء الضيوف</a>
                 <a href="#contact" class="hover:text-amber-400 transition">اتصل بنا</a>
             </nav>
-            <div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleDarkMode()" class="header-theme-toggle" aria-label="تبديل الوضع" title="تبديل الوضع">☀️</button>
                 <button onclick="openMenu()" aria-label="القائمة" class="flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm transition shadow">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                     المنيو
@@ -522,6 +544,12 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
             <p class="text-lg text-slate-300 max-w-2xl mx-auto">وجهتك الأولى للإقامة الفاخرة والراحة المتميزة في قلب مدينة بورتسودان الساحلية. احجز غرفتك الآن بكل سهولة.</p>
             <div class="pt-4">
                 <a href="#rooms" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-8 py-3.5 rounded-xl shadow-lg transition text-lg">احجز غرفتك الآن</a>
+            </div>
+            <div class="visitor-counter" aria-live="polite">
+                <span class="visitor-counter-icon">👥</span>
+                <span class="visitor-counter-label">زوار فندق المدينة</span>
+                <strong id="public-visitor-count">—</strong>
+                <small id="public-visitor-caption">نسعد بزيارتكم</small>
             </div>
         </div>
     </section>
@@ -616,6 +644,10 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
                 <button onclick="toggleDarkMode()" class="w-full flex items-center gap-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-3 rounded-xl transition">
                     <svg id="theme-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
                     <span id="theme-label">الوضع الليلي</span>
+                </button>
+
+                <button onclick="toggleLanguage()" class="language-toggle w-full flex items-center gap-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-3 rounded-xl transition">
+                    <span class="language-toggle-icon">🌐</span><span id="language-label">English</span>
                 </button>
 
                 <button onclick="openHelpWhatsApp()" class="w-full flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-3 rounded-xl transition">
@@ -1011,6 +1043,11 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
         </div>
     </footer>
 
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة للأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+    <button id="floating-whatsapp" class="floating-whatsapp" type="button" aria-label="تواصل عبر واتساب" title="واتساب" onclick="openHelpWhatsApp()">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3C8.85 3 3.02 8.78 3.02 15.9c0 2.28.61 4.5 1.78 6.45L3 29l6.84-1.78a13.1 13.1 0 0 0 6.18 1.55h.01c7.17 0 13-5.78 13-12.9C29.03 8.75 23.2 3 16.02 3Zm0 23.58h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.23-4.06 1.06 1.08-3.94-.26-.41a10.62 10.62 0 0 1-1.64-5.66c0-5.9 4.85-10.7 10.8-10.7 2.88 0 5.58 1.11 7.62 3.13a10.58 10.58 0 0 1 3.16 7.57c0 5.9-4.85 10.68-10.79 10.68Zm5.92-8.01c-.32-.16-1.9-.93-2.2-1.04-.3-.1-.51-.16-.73.16-.21.32-.83 1.04-1.02 1.25-.19.22-.38.24-.7.08-.32-.16-1.35-.49-2.57-1.56-.95-.83-1.59-1.85-1.78-2.17-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.74-1-2.38-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.1 1.32 3.31c.16.22 2.28 3.45 5.52 4.84.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.76.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg>
+    </button>
+
     <!-- مكتبة Firebase تُحمَّل في الخلفية من داخل الكود (لا تعطّل الصفحة إن تأخر الإنترنت) -->
     <!-- المنطق + طبقة البيانات (Firebase) -->
     <script>
@@ -1263,11 +1300,11 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
             { id: 22, name: 'جناح بانورامي', price: 190, img: '5.jpeg', desc: 'إطلالة واسعة ومساحة جلوس مثالية للاسترخاء.', category: 'view' },
             { id: 23, name: 'جناح عائلي كبير', price: 185, img: '7.jpeg', desc: 'جناح واسع للعائلات الكبيرة مع عدة أماكن للنوم.', category: 'family' },
             { id: 24, name: 'غرفة مزدوجة بإطلالة المدينة', price: 88, img: '3.jpeg', desc: 'غرفة مريحة بإطلالة على أجواء المدينة الساحلية.', category: 'view' },
-            { id: 25, name: 'غرفة توأم سوبيريور', price: 98, img: '2.jpeg', desc: 'تجهيزات محسّنة وسريران منفصلان بمساحة مريحة.', category: 'double' },
-            { id: 26, name: 'جناح سكاي لاونج', price: 210, img: '6.jpeg', desc: 'جناح راقٍ بإطلالة مفتوحة وجلسة خاصة بتصميم عصري.', category: 'suite' }
+            { id: 25, name: 'غرفة توأم سوبيريور', price: 98, img: '2.jpeg', desc: 'تجهيزات محسّنة وسريران منفصلان بمساحة مريحة.', category: 'double' }
         ];
-        // الغرفة تدخل تصنيف «أفضل الغرف» عندما يصل عدد إعجاباتها إلى هذا الحد (1 = بمجرد أول إعجاب)
-        const BEST_MIN_LIKES = 1;
+        // قائمة مختارة ثابتة لأفضل 10 غرف (لا تتغير بتغير الإعجابات).
+        const BEST_ROOM_IDS = [3, 5, 8, 10, 11, 12, 14, 17, 21, 23];
+        const BEST_MIN_LIKES = 0;
         // رصيد بداية ظاهر لكل غرفة (25 إلى 35)، يُحفظ محلياً حتى لا يتغير عند تحديث الصفحة.
         // يضاف إليه عدد الإعجابات الحقيقية القادمة من Firebase دون تعديل سجلات العملاء.
         function loadRoomLikeBase() {
@@ -1349,11 +1386,10 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
                 btn.setAttribute('aria-pressed', mine ? 'true' : 'false');
                 btn.querySelector('.like-ic').innerText = mine ? '❤️' : '🤍';
                 btn.querySelector('.like-n').innerText = likes;
-                document.getElementById('best-badge-' + r.id).classList.toggle('hidden', likes < BEST_MIN_LIKES);
+                document.getElementById('best-badge-' + r.id).classList.toggle('hidden', !BEST_ROOM_IDS.includes(r.id));
             });
-            // أفضل الغرف: الأكثر إعجابًا ثم الأكثر حجزًا
-            const best = stats.filter(x => x.likes >= BEST_MIN_LIKES)
-                .sort((a, b) => b.likes - a.likes || b.bookings - a.bookings || a.i - b.i);
+            // أفضل 10 غرف من اختيار إدارة الموقع، مع الحفاظ على عدادات الإعجاب الحقيقية.
+            const best = BEST_ROOM_IDS.map(id => stats.find(x => x.r.id === id)).filter(Boolean);
             const rank = new Map(best.map((x, k) => [x.r.id, k]));
             stats.forEach(({ r, i }) => {
                 const card = document.getElementById('room-' + r.id);
@@ -1419,6 +1455,19 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
             addDoc(collection(db, "visits"), { visitorId: VISITOR_ID, at: new Date().toISOString() })
                 .catch(e => console.warn('تعذر تسجيل الزيارة', e));
         })();
+        // عداد الزوار العام: يعرض عدد المتصفحات الفريدة المسجلة في مجموعة الزيارات الحالية.
+        onSnapshot(collection(db, "visits"), (snapshot) => {
+            const uniqueVisitors = new Set();
+            snapshot.forEach(d => { const v = d.data(); if (v && v.visitorId) uniqueVisitors.add(v.visitorId); });
+            const countEl = document.getElementById('public-visitor-count');
+            if (countEl) countEl.textContent = uniqueVisitors.size.toLocaleString('en-US');
+        }, (error) => {
+            console.warn('عداد الزوار العام غير متاح حسب صلاحيات Firestore:', error);
+            const countEl = document.getElementById('public-visitor-count');
+            if (countEl) countEl.textContent = '—';
+            const caption = document.getElementById('public-visitor-caption');
+            if (caption) caption.textContent = 'سيظهر العدد عند السماح بقراءة مجموعة الزيارات';
+        });
         // ====================================================
 
         function syncOptCards() {
@@ -1690,7 +1739,11 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
         }
 
         window.openHelpWhatsApp = function() {
-            const msg = 'السلام عليكم، أحتاج مساعدة بخصوص فندق المدينة - بورتسودان.';
+            if (!HOTEL_WHATSAPP || HOTEL_WHATSAPP.includes('X')) {
+                alert(currentLanguage === 'en' ? 'Please set the hotel WhatsApp number in HOTEL_WHATSAPP first.' : 'يرجى إضافة رقم واتساب الفندق في المتغير HOTEL_WHATSAPP أولاً.');
+                return;
+            }
+            const msg = currentLanguage === 'en' ? 'Hello, I need help regarding Al Madina Hotel in Port Sudan.' : 'السلام عليكم، أحتاج مساعدة بخصوص فندق المدينة - بورتسودان.';
             window.open(`https://api.whatsapp.com/send?phone=${HOTEL_WHATSAPP}&text=${encodeURIComponent(msg)}`, '_blank');
         }
 
@@ -1709,6 +1762,100 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
         }
 
         try { applyTheme(localStorage.getItem('hotel-theme') === 'dark'); } catch (e) { applyTheme(false); }
+
+        // ===== واجهة عربية / إنجليزية حقيقية =====
+        const HOTEL_TRANSLATIONS = {
+            'فندق المدينة':'Al Madina Hotel','بورتسودان':'Port Sudan','المنيو':'Menu','القائمة':'Menu','إغلاق':'Close',
+            'الغرف والأجنحة':'Rooms & Suites','مميزاتنا':'Our Features','العروض':'Offers','العروض والتخفيضات':'Offers & Discounts','آراء الضيوف':'Guest Reviews','اتصل بنا':'Contact Us',
+            'أهلاً بك في':'Welcome to','وجهتك الأولى للإقامة الفاخرة والراحة المتميزة في قلب مدينة بورتسودان الساحلية. احجز غرفتك الآن بكل سهولة.':'Your destination for comfort and a premium stay in the heart of coastal Port Sudan. Book your room with ease.',
+            'احجز غرفتك الآن':'Book Your Room Now','زوار فندق المدينة':'Al Madina Hotel Visitors','نسعد بزيارتكم':'We are glad you are here',
+            'غرف وأجنحة فندق المدينة':'Al Madina Hotel Rooms & Suites','اختر الغرفة التي تناسب احتياجاتك وتمتع بإقامة لا تُنسى':'Choose the room that suits you and enjoy an unforgettable stay',
+            'كل الغرف':'All Rooms','🏆 أفضل الغرف':'🏆 Top 10 Rooms','جميع التصنيفات':'All Categories','غرف مفردة':'Single Rooms','غرف مزدوجة':'Double Rooms','غرف عائلية':'Family Rooms','أجنحة فاخرة':'Luxury Suites','إطلالات مميزة':'Scenic Views',
+            'لا توجد غرف ضمن «أفضل الغرف» بعد. اضغط ❤️ على الغرفة التي أعجبتك لتنضم إلى هذا التصنيف.':'No rooms found in this selection.','لا توجد غرف في هذا التصنيف حالياً.':'No rooms in this category at the moment.',
+            '🔥 العروض والتخفيضات':'🔥 Offers & Discounts','رحلات سياحية، تخفيضات أسعار، وعروض خاصة لضيوفنا':'Trips, special prices and exclusive offers for our guests','جاري تحميل العروض...':'Loading offers...',
+            'آراء ضيوفنا':'Guest Reviews','شاركنا تجربتك وقيّم إقامتك في فندق المدينة':'Share your experience and rate your stay at Al Madina Hotel','لا توجد تقييمات بعد':'No reviews yet',
+            'نموذج إضافة تعليق':'Add a Review','الاسم':'Name','اكتب اسمك':'Enter your name','التقييم':'Rating','تعليقك':'Your Review','اكتب رأيك في الفندق...':'Write your review of the hotel...','إرسال التعليق':'Submit Review','جاري الإرسال...':'Sending...','جاري تحميل التعليقات...':'Loading reviews...',
+            'لوحة المدير':'Admin Panel','الوضع النهاري':'Light Mode','الوضع الليلي':'Dark Mode','المساعدة (واتساب)':'WhatsApp Help','حول الفندق':'About the Hotel',
+            'أهلاً وسهلاً بكم في فندق المدينة 🌟':'Welcome to Al Madina Hotel 🌟','استكشف الفندق':'Explore the Hotel','روابط سريعة':'Quick Links','احجز إقامتك':'Book Your Stay','شاركنا تجربتك':'Share Your Experience','إقامتكم تبدأ من هنا':'Your Stay Starts Here','اكتشف الغرف':'Explore Rooms',
+            'غرفة مفردة ديلوكس':'Deluxe Single Room','غرفة مزدوجة فاخرة':'Luxury Double Room','جناح ملكي خاص':'Private Royal Suite','غرفة عائلية واسعة':'Spacious Family Room','جناح تنفيذي':'Executive Suite','غرفة ثلاثية مريحة':'Comfort Triple Room','غرفة مفردة اقتصادية':'Economy Single Room','غرفة مزدوجة اقتصادية':'Economy Double Room','غرفة بإطلالة بحرية':'Sea View Room','جناح شهر العسل':'Honeymoon Suite','غرفة رباعية للعائلات':'Family Quad Room','جناح رئاسي':'Presidential Suite','غرفة مفردة كلاسيكية':'Classic Single Room','غرفة مفردة بإطلالة':'Single Room with View','غرفة توأم ديلوكس':'Deluxe Twin Room','غرفة كوين بريميوم':'Premium Queen Room','غرفة مزدوجة مطلة على البحر':'Double Sea View Room','غرفة عائلية بريميوم':'Premium Family Room','غرفة عائلية متصلة':'Connecting Family Room','جناح جونيور':'Junior Suite','جناح ديلوكس':'Deluxe Suite','جناح بانورامي':'Panoramic Suite','جناح عائلي كبير':'Large Family Suite','غرفة مزدوجة بإطلالة المدينة':'City View Double Room','غرفة توأم سوبيريور':'Superior Twin Room',
+            'غرفة أنيقة بسرير فردي مريح، حمام خاص وتكييف هواء.':'Elegant room with a comfortable single bed, private bathroom and air conditioning.','سرير كبير أو سريران منفصلان، مناسبة للأزواج والضيوف.':'A large bed or two separate beds, ideal for couples and guests.','مساحة رحبة وصالة جلوس مستقلة ولمسات ضيافة راقية.':'Spacious suite with a separate lounge and refined hospitality touches.','غرفة واسعة للعائلة مع أسرّة متعددة ومساحة جلوس.':'Spacious family room with multiple beds and a seating area.','جناح عملي وأنيق مع مساحة عمل وراحة لرجال الأعمال.':'Elegant, practical suite with a workspace for business travellers.','ثلاثة أسرّة ومساحة مناسبة للأصدقاء والعائلات الصغيرة.':'Three beds and a comfortable layout for friends and small families.','اختيار اقتصادي مريح للمسافر الفرد مع حمام خاص.':'Comfortable, affordable choice for solo travellers with a private bathroom.','سريران منفصلان وإقامة عملية بسعر مناسب.':'Two separate beds and a practical stay at a great price.','إطلالة جميلة وأجواء هادئة مستوحاة من البحر الأحمر.':'Beautiful views and a calm atmosphere inspired by the Red Sea.','أجواء رومانسية وخصوصية ولمسات أنيقة لإقامة مميزة.':'Romantic atmosphere, privacy and elegant details for a special stay.','أربعة أسرّة ومساحة واسعة للعائلات والمجموعات.':'Four beds and generous space for families and groups.','أرقى الأجنحة مع غرفتي نوم وصالة استقبال واسعة.':'Our finest suite, with two bedrooms and a spacious reception lounge.','تصميم كلاسيكي هادئ مع سرير مريح وإضاءة دافئة.':'Calm classic design with a comfortable bed and warm lighting.','غرفة فردية مشرقة بإطلالة مفتوحة وأجواء مريحة.':'Bright single room with an open view and relaxing atmosphere.','سريران منفصلان بتجهيزات عصرية ومساحة أنيقة.':'Two separate beds, modern amenities and elegant space.','سرير كوين واسع وديكور راقٍ لإقامة مريحة.':'Spacious queen bed and refined decor for a comfortable stay.','غرفة مزدوجة بإطلالة بحرية وأجواء استرخاء.':'Double room with sea views and a relaxing atmosphere.','مساحة عائلية إضافية مع توزيع مريح للأسرّة.':'Extra family space with a comfortable bed arrangement.','مساحة مناسبة للعائلات مع خصوصية وراحة أكبر.':'A family-friendly layout offering extra privacy and comfort.','جناح أنيق يجمع بين غرفة النوم وجلسة صغيرة.':'Elegant suite combining a bedroom and a small sitting area.','مساحات واسعة وديكور فاخر وخدمات ضيافة مميزة.':'Generous space, luxury decor and attentive hospitality.','إطلالة واسعة ومساحة جلوس مثالية للاسترخاء.':'Expansive views and a sitting area ideal for relaxation.','جناح واسع للعائلات الكبيرة مع عدة أماكن للنوم.':'Spacious suite for larger families with multiple sleeping areas.','غرفة مريحة بإطلالة على أجواء المدينة الساحلية.':'Comfortable room overlooking the coastal city.','تجهيزات محسّنة وسريران منفصلان بمساحة مريحة.':'Upgraded amenities and two separate beds in a comfortable space.',
+            'من أفضل الغرف':'Top Room','🏆 من أفضل الغرف':'🏆 Top Room','عدد الحجوزات:':'Bookings:','احجز هذه الغرفة':'Book This Room',' / ليلة':' / night','جاري التحقق من التوافر...':'Checking availability...',
+            '© 2026 فندق المدينة – بورتسودان. جميع الحقوق محفوظة.':'© 2026 Al Madina Hotel – Port Sudan. All rights reserved.','صُمّم بعناية لضيوفنا':'Made with care for our guests'
+        };
+        let currentLanguage = 'ar';
+        let translatingNow = false;
+        const originalTextNodes = new WeakMap();
+        const originalAttributes = new WeakMap();
+        function translatedValue(value) {
+            let out = value;
+            Object.keys(HOTEL_TRANSLATIONS).sort((a,b)=>b.length-a.length).forEach(ar => { out = out.split(ar).join(HOTEL_TRANSLATIONS[ar]); });
+            return out;
+        }
+        function applyLanguage(lang) {
+            currentLanguage = lang === 'en' ? 'en' : 'ar';
+            translatingNow = true;
+            document.documentElement.lang = currentLanguage;
+            document.documentElement.dir = currentLanguage === 'en' ? 'ltr' : 'rtl';
+            document.body.classList.toggle('lang-en', currentLanguage === 'en');
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+                const parent = node.parentElement;
+                if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(parent.tagName)) continue;
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+                const original = originalTextNodes.get(node);
+                const nextText = currentLanguage === 'en' ? translatedValue(original) : original;
+                if (node.nodeValue !== nextText) node.nodeValue = nextText;
+            }
+            const attrs = ['placeholder','title','aria-label'];
+            document.querySelectorAll('*').forEach(el => attrs.forEach(attr => {
+                if (!el.hasAttribute(attr)) return;
+                let saved = originalAttributes.get(el); if (!saved) { saved = {}; originalAttributes.set(el,saved); }
+                if (!(attr in saved)) saved[attr] = el.getAttribute(attr);
+                const nextAttr = currentLanguage === 'en' ? translatedValue(saved[attr]) : saved[attr];
+                if (el.getAttribute(attr) !== nextAttr) el.setAttribute(attr, nextAttr);
+            }));
+            const langLabel = document.getElementById('language-label');
+            if (langLabel) langLabel.textContent = currentLanguage === 'en' ? 'العربية' : 'English';
+            const themeLabel = document.getElementById('theme-label');
+            if (themeLabel) themeLabel.textContent = document.body.classList.contains('dark') ? (currentLanguage === 'en' ? 'Light Mode' : 'الوضع النهاري') : (currentLanguage === 'en' ? 'Dark Mode' : 'الوضع الليلي');
+            const topTheme = document.getElementById('header-theme-label');
+            if (topTheme) topTheme.textContent = currentLanguage === 'en' ? 'Theme' : 'المظهر';
+            translatingNow = false;
+        }
+        window.toggleLanguage = function() {
+            const next = currentLanguage === 'ar' ? 'en' : 'ar';
+            try { localStorage.setItem('hotel-language', next); } catch(e) {}
+            applyLanguage(next);
+        };
+        try { applyLanguage(localStorage.getItem('hotel-language') || 'ar'); } catch(e) { applyLanguage('ar'); }
+        const languageObserver = new MutationObserver(() => {
+            if (translatingNow || currentLanguage !== 'en') return;
+            applyLanguage('en');
+        });
+        languageObserver.observe(document.body, {subtree:true,childList:true,characterData:true});
+
+        // Keep both theme controls in sync and preserve the user's selected mode.
+        const originalApplyTheme = applyTheme;
+        applyTheme = function(dark) {
+            originalApplyTheme(dark);
+            const top = document.querySelector('.header-theme-toggle');
+            if (top) top.textContent = dark ? '☀️' : '🌙';
+            const label = document.getElementById('theme-label');
+            if (label) label.textContent = dark ? (currentLanguage === 'en' ? 'Light Mode' : 'الوضع النهاري') : (currentLanguage === 'en' ? 'Dark Mode' : 'الوضع الليلي');
+        };
+        window.toggleDarkMode = function() {
+            const dark = !document.body.classList.contains('dark');
+            applyTheme(dark);
+            try { localStorage.setItem('hotel-theme', dark ? 'dark' : 'light'); } catch (e) {}
+        };
+        try { applyTheme(localStorage.getItem('hotel-theme') === 'dark'); } catch(e) { applyTheme(false); }
+
+        // Floating controls visibility after scrolling.
+        const backTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (backTopButton) backTopButton.classList.toggle('visible', window.scrollY > 360);
+        }, {passive:true});
 
         window.openAdminLogin = function() {
             document.getElementById('admin-login-modal').classList.remove('hidden');
