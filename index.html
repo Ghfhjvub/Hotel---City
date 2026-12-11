@@ -426,6 +426,34 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
       @media(max-width:800px){.footer-top-grid{grid-template-columns:1fr 1fr;gap:2rem}}
       @media(max-width:520px){.footer-top-grid{grid-template-columns:1fr;gap:1.7rem}.footer-note{max-width:none}.footer-bottom{flex-direction:column;text-align:center}.room-categories{padding-inline:.25rem}}
 
+      /* إصلاح عرض قسم الغرف: خلفية ممتدة وحاوية تستفيد من عرض الشاشة */
+      body.lx section#rooms{
+        width:100%!important;max-width:none!important;margin-inline:0!important;
+        padding-inline:clamp(16px,3vw,48px)!important;box-sizing:border-box;
+        border-radius:0!important;
+      }
+      body.lx section#rooms>.text-center,
+      body.lx section#rooms>.room-filter-group,
+      body.lx section#rooms>.room-categories,
+      body.lx section#rooms>#best-empty,
+      body.lx section#rooms>#category-empty,
+      body.lx section#rooms>#rooms-grid{
+        width:100%;max-width:1600px;margin-inline:auto;
+      }
+      body.lx section#rooms .room-categories{max-width:1100px!important}
+      body.lx section#rooms #rooms-grid{
+        display:grid!important;
+        grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;
+        gap:clamp(16px,1.8vw,28px)!important;
+        align-items:stretch;
+      }
+      body.lx section#rooms #rooms-grid .room-card{width:100%;min-width:0;height:100%}
+      body.lx section#rooms #rooms-grid .room-img{height:clamp(180px,17vw,250px);overflow:hidden}
+      body.lx section#rooms #rooms-grid .room-img img{width:100%;height:100%;object-fit:cover}
+      @media(min-width:1500px){body.lx section#rooms>#rooms-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+      @media(min-width:1100px) and (max-width:1499px){body.lx section#rooms>#rooms-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+      @media(max-width:700px){body.lx section#rooms{padding-inline:14px!important}body.lx section#rooms>#rooms-grid{grid-template-columns:repeat(1,minmax(0,1fr))!important}}
+
       /* تحسين التباين: خلفيات داكنة ونصوص واضحة في كل الأقسام */
       body.lx section.relative.bg-slate-900{background:#0B241E!important;background-image:linear-gradient(145deg,#123B30 0%,#0B241E 58%,#071B17 100%)!important}
       body.lx section.relative.bg-slate-900::after{background:linear-gradient(to top,#0B241E,transparent)!important}
