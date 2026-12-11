@@ -425,6 +425,33 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
       .footer-bottom b{color:#D9BFA0;margin-inline-start:.3rem}
       @media(max-width:800px){.footer-top-grid{grid-template-columns:1fr 1fr;gap:2rem}}
       @media(max-width:520px){.footer-top-grid{grid-template-columns:1fr;gap:1.7rem}.footer-note{max-width:none}.footer-bottom{flex-direction:column;text-align:center}.room-categories{padding-inline:.25rem}}
+
+      /* تحسين التباين: خلفيات داكنة ونصوص واضحة في كل الأقسام */
+      body.lx section.relative.bg-slate-900{background:#0B241E!important;background-image:linear-gradient(145deg,#123B30 0%,#0B241E 58%,#071B17 100%)!important}
+      body.lx section.relative.bg-slate-900::after{background:linear-gradient(to top,#0B241E,transparent)!important}
+      body.lx section#rooms{background:linear-gradient(180deg,#0B241E 0%,#102C26 100%);border-radius:0 0 2rem 2rem;color:#F5F0E5}
+      body.lx section#rooms>.text-center h2{color:#E5D5B5!important;-webkit-text-fill-color:#E5D5B5!important;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+      body.lx section#rooms>.text-center p{color:#D5E2D9!important}
+      body.lx section#rooms #best-empty,body.lx section#rooms #category-empty{color:#E5D5B5!important}
+      body.lx section#rooms .room-filter-group .rf-btn{color:#F2EBDD!important}
+      body.lx section#rooms .room-filter-group .rf-btn.on{color:#17352B!important}
+      /* لوحة التصنيفات بلون أسود فحمي خفيف */
+      body.lx section#rooms .room-categories{background:linear-gradient(145deg,#26312E,#1B2522)!important;border:1px solid rgba(229,213,181,.22)!important;box-shadow:0 14px 32px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)!important}
+      body.lx section#rooms .room-categories .room-cat-btn{background:linear-gradient(145deg,#303B37,#222D29)!important;color:#F3EBDD!important;border-color:rgba(229,213,181,.25)!important}
+      body.lx section#rooms .room-categories .room-cat-btn.on{background:linear-gradient(135deg,#F0DDAF,#D7B875 55%,#B99553)!important;color:#17352B!important;border-color:#F4E5C3!important}
+      body.lx section#rooms .room-categories .room-cat-btn:hover{border-color:#E5D5B5!important;filter:brightness(1.12)}
+      /* أزرار الحجز والإجراءات داخل بطاقات الغرف ذهبية */
+      body.lx #rooms-grid [id^="btn-room-"],body.lx #submit-btn,body.lx #of-submit,body.lx section.relative a[href="#rooms"],body.lx .footer-cta{
+        background:linear-gradient(135deg,#F0DDAF 0%,#D7B875 55%,#B99553 100%)!important;color:#17352B!important;border:1px solid #F4E5C3!important;
+        box-shadow:0 8px 20px -12px rgba(215,184,117,.85),inset 0 1px 0 rgba(255,255,255,.55)!important}
+      body.lx #rooms-grid [id^="btn-room-"]:hover,body.lx #submit-btn:hover,body.lx #of-submit:hover,body.lx section.relative a[href="#rooms"]:hover,body.lx .footer-cta:hover{filter:brightness(1.08)!important;transform:translateY(-2px)}
+      /* ضمان وضوح النصوص غير الموضوعة داخل بطاقات */
+      body.lx section#offers>.text-center h2,body.lx section#reviews>.text-center h2,body.lx section#features>.text-center h2{color:#17352B!important}
+      body.lx section#offers>.text-center p,body.lx section#reviews>.text-center p,body.lx section#features>.text-center p{color:#38574C!important}
+      body.lx section#rooms .room-card{background:linear-gradient(145deg,#174437,#102F27)!important;color:#F5F0E5!important}
+      body.lx section#rooms .room-card h3,body.lx section#rooms .room-card p{color:#F2EBDD!important}
+      body.lx section#rooms .room-card .room-stats .stat-pill{color:#F2EBDD!important}
+      .room-stats .like-btn .like-n{font-variant-numeric:tabular-nums}
     </style>
 
 </head>
@@ -1213,8 +1240,24 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
         ];
         // الغرفة تدخل تصنيف «أفضل الغرف» عندما يصل عدد إعجاباتها إلى هذا الحد (1 = بمجرد أول إعجاب)
         const BEST_MIN_LIKES = 1;
-        // أرقام تجريبية للعرض فقط؛ منفصلة تماماً عن الإعجابات الحقيقية ولا تُحفظ في Firebase.
-        const DEMO_LIKES = new Map(ROOMS.map(r => [r.id, 25 + Math.floor(Math.random() * 11)]));
+        // رصيد بداية ظاهر لكل غرفة (25 إلى 35)، يُحفظ محلياً حتى لا يتغير عند تحديث الصفحة.
+        // يضاف إليه عدد الإعجابات الحقيقية القادمة من Firebase دون تعديل سجلات العملاء.
+        function loadRoomLikeBase() {
+            const key = 'hotel-room-like-base-v1';
+            try {
+                const saved = JSON.parse(localStorage.getItem(key) || '{}');
+                const values = {};
+                ROOMS.forEach(r => {
+                    const n = Number(saved[r.id]);
+                    values[r.id] = Number.isInteger(n) && n >= 25 && n <= 35 ? n : 25 + Math.floor(Math.random() * 11);
+                });
+                localStorage.setItem(key, JSON.stringify(values));
+                return new Map(ROOMS.map(r => [r.id, values[r.id]]));
+            } catch (e) {
+                return new Map(ROOMS.map(r => [r.id, 25 + Math.floor(Math.random() * 11)]));
+            }
+        }
+        const ROOM_LIKE_BASE = loadRoomLikeBase();
 
         function getVisitorId() {
             try {
@@ -1246,7 +1289,6 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
                             <div class="room-stats">
                                 <span class="stat-pill">🛎️ عدد الحجوزات: <b id="bk-count-${r.id}">0</b></span>
                                 <button id="like-btn-${r.id}" onclick="toggleLike(${i})" aria-pressed="false" title="أعجبتني هذه الغرفة" class="like-btn"><span class="like-ic">🤍</span><span class="like-n">0</span></button>
-                                <span class="demo-like-pill" title="عدد تجريبي للعرض فقط، لا يمثل إعجابات فعلية">✨ ${DEMO_LIKES.get(r.id)} إعجاب تجريبي</span>
                             </div>
                             <div id="status-room-${r.id}" class="mb-4 text-xs font-bold p-2.5 rounded-xl bg-slate-100 text-slate-600 text-center">جاري التحقق من التوافر...</div>
                         </div>
@@ -1268,7 +1310,8 @@ body.lx footer::before{content:"";position:absolute;top:0;left:0;right:0;height:
 
         function updateRoomStats() {
             const stats = ROOMS.map((r, i) => ({
-                r, i, bookings: roomBookingCount(r.name), likes: roomLikeCount(r.name),
+                r, i, bookings: roomBookingCount(r.name), realLikes: roomLikeCount(r.name),
+                likes: (ROOM_LIKE_BASE.get(r.id) || 25) + roomLikeCount(r.name),
                 mine: globalLikes.some(l => l.room === r.name && l.visitorId === VISITOR_ID)
             }));
             stats.forEach(({ r, bookings, likes, mine }) => {
